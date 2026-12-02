@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>מבט רחב · גיליון 12 · דצמבר 2026</title>
+  <meta name="description" content="גיליון דצמבר 2026 של מבט רחב – מבחן הנוסחה: סמכות, אחריות, משאבים ויכולת של מנהלי אגפי החינוך ב־2026.">
+  <meta property="og:title" content="מבט רחב · מבחן הנוסחה: 2026 במבט רחב">
+  <meta property="og:description" content="סיכום שנה ומבט ל־2027 – איגוד מנהלי ומנהלות אגפי החינוך ברשויות המקומיות">
+  <meta property="og:locale" content="he_IL">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/analytics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">דילוג לתוכן</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top">מבט רחב <small id="issue-meta"></small></a>
+      <button id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="תפריט">☰</button>
+      <nav id="nav" aria-label="ניווט ראשי">
+        <a href="#opening">פתיחה</a>
+        <a href="#timeline-sec">ציר הזמן</a>
+        <a href="#part-b">סמכות</a>
+        <a href="#part-a">אחריות</a>
+        <a href="#part-c">משאבים</a>
+        <a href="#part-d">יכולת</a>
+        <a href="#voices">קולות</a>
+        <a href="#future">2027</a>
+        <a href="#transparency">איך נבנה</a>
+        <a href="#feedback" id="nav-feedback">משוב</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero" id="top">
+    <div class="wrap">
+      <p class="meta">איגוד מנהלי ומנהלות אגפי החינוך ברשויות המקומיות</p>
+      <p class="view-tip" id="view-tip" hidden></p>
+      <h1 id="hero-title"></h1>
+      <p class="sub" id="hero-sub"></p>
+      <p class="lead"><strong>השאלה המובילה</strong><span id="lead-q"></span></p>
+      <div id="formula" aria-label="ארבעת רכיבי הנוסחה וההכרעה בכל אחד"></div>
+      <div id="featured" class="featured" hidden></div>
+    </div>
+  </div>
+  <div class="wrap"><div id="draft-box" class="draft-box" role="note" hidden></div></div>
+
+  <main id="main" class="wrap">
+    <section id="timeline-sec" aria-labelledby="h-tl">
+      <h2 id="h-tl">2026 במבט אחד: 11 גיליונות וארבעה אירועים</h2>
+      <div class="chips" id="tl-filters" role="group" aria-label="סינון לפי נושא"></div>
+      <div id="timeline" tabindex="0" role="region" aria-label="ציר הזמן – גלילה אופקית"></div>
+    </section>
+
+    <div id="parts"></div>
+
+    <!-- "אתגרים לביצוע" ותקצירו בדף הבית הוסרו מהגיליון לפי הכרעה D2 (2.12.2026). הפרק נשמר במאגר. -->
+
+    <section id="tools" aria-labelledby="h-tools">
+      <h2 id="h-tools">סקר</h2>
+      <div class="cards">
+        <div class="card"><span class="voice">סקר</span><h3>מה אתם צריכים מאיתנו ב־2027?</h3><p class="q">חמש שאלות קצרות.</p><a id="survey-link" class="btn" target="_blank" rel="noopener" data-track="survey_click">לסקר</a></div>
+      </div>
+    </section>
+
+    <section id="feedback" aria-labelledby="h-fb">
+      <h2 id="h-fb">מבט רחב – דעתך חשובה לנו</h2>
+      <div id="feedback-box"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap cols">
+      <div><strong>מבט רחב</strong><br>העלון של איגוד מנהלי ומנהלות אגפי החינוך ברשויות המקומיות.<br>עריכה והפקה: גלעד גולדמן.</div>
+      <div><strong>שקיפות</strong><br>חלקים מהגיליון נערכו בסיוע בינה מלאכותית, על בסיס מקורות ותיעוד, ונבדקו בידי המערכת. <span id="footer-howmade"></span></div>
+      <div><a id="archive-link" target="_blank" rel="noopener">כל גיליונות 2026</a><br><a id="org-link" target="_blank" rel="noopener">אתר האיגוד</a><br><a href="privacy.html">פרטיות</a> · <a href="accessibility.html">נגישות</a></div>
+    </div>
+  </footer>
+
+  <script src="data/site.js"></script>
+  <script src="data/timeline.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/feedback.js"></script>
+</body>
+</html>
