@@ -95,8 +95,8 @@ window.SITE = {
     url: "",
     /* הכרעה D4 (2.12.2026): המשוב בטופס Google Forms. כשהקישור כאן – מוצג כפתור לטופס במקום הטופס הפנימי.
        בלי קישור ובלי מאגר: בגרסה החיה סעיף המשוב מוסתר. */
-    feedbackForm: "",
-    feedbackQuestion: "באיזו מידה תרם הגיליון להרחבת הידע המקצועי שלך?",
+    feedbackForm: "https://docs.google.com/forms/d/e/1FAIpQLSd7nQmxxH_zAsJB0-deBjBS_kL8NG5kN6kaLPtCp3NqC3Gi8Q/viewform", // UPD-001 (רשומה 53)
+    feedbackQuestion: "", // UPD-001: הטופס אינו כולל שאלת דירוג – השורה מוסתרת. להחזרה: "באיזו מידה תרם הגיליון להרחבת הידע המקצועי שלך?"
     feedbackLow: "כלל לא",            // כוכב 1
     feedbackHigh: "במידה רבה מאוד",   // כוכב 5
     feedbackComment: "מה היה מועיל לך במיוחד, ומה היה חסר?"

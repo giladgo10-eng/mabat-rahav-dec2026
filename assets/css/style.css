@@ -337,6 +337,8 @@ footer .soon-inline { color: #d6dee8; font-style: italic; }  /* היה 1.7:1 ע�
   .md-table td:first-child::before { content: none; }
 }
 #feedback { margin-top: 2.5rem; }
+.article-feedback { max-width: calc(var(--measure) + 5rem); margin: 1.5rem auto 2rem; } /* UPD-001 */
+.article-feedback .fb-form { max-width: none; }
 .fb-form { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.3rem; max-width: 640px; }
 .fb-rating { border: 0; margin: 0 0 1rem; padding: 0; }
 .fb-rating legend { font-weight: 700; font-size: 1.1rem; margin-bottom: .5rem; color: var(--brand); }

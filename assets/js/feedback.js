@@ -12,8 +12,8 @@
   /* הכרעה D4 (2.12.2026): משוב בטופס Google Forms. כשיש קישור – כפתור לטופס בלבד.
      בלי טופס ובלי מאגר: בגרסה החיה הסעיף וקישור התפריט מוסתרים; בגרסת הבדיקה מוצג "חיבור ממתין". */
   if (B.feedbackForm && !ready) {
-    root.innerHTML = '<div class="fb-form"><p class="fb-label">' + esc(B.feedbackQuestion) + '</p>' +
-      '<p class="fb-actions"><a class="btn" href="' + esc(B.feedbackForm) + '" target="_blank" rel="noopener" data-track="feedback_click">לטופס המשוב <span aria-hidden="true">↗</span></a></p>' +
+    root.innerHTML = '<div class="fb-form">' + (B.feedbackQuestion ? '<p class="fb-label">' + esc(B.feedbackQuestion) + "</p>" : "") +
+      '<p class="fb-actions"><a class="btn" href="' + esc(B.feedbackForm) + '" target="_blank" rel="noopener" data-track="feedback_click" data-p-article="home">לטופס המשוב <span aria-hidden="true">↗</span><span class="sr-only"> (נפתח בחלון חדש)</span></a></p>' +
       '<p class="fb-privacy">הטופס נפתח ב־Google Forms. <a href="privacy.html">פרטיות</a></p></div>';
     return;
   }

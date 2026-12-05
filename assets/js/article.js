@@ -98,6 +98,7 @@
       boxEvidence(box.querySelector(".article-body"));
       if (M.toc === "yes") buildToc(box.querySelector(".article-body"));
       articleNav();
+      articleFeedback();
       window.track && window.track("article_view", { article: slug });
       window.trackChapter && window.trackChapter(slug, M.title || "");
       window.mabatShowViews && window.mabatShowViews(box);
@@ -186,6 +187,19 @@
         if (/^הכרע/.test(s.textContent)) p.classList.add("ev-verdict");
       }
     });
+  }
+
+  /* UPD-001: כפתור לטופס המשוב בתחתית כל כתבה – אותו טופס ואותם נוסחים כמו בדף הבית (feedback.js). בלי קישור – לא מוצג דבר. */
+  function articleFeedback() {
+    var B = (window.SITE && window.SITE.backend) || {}, nav = document.getElementById("article-nav");
+    if (!B.feedbackForm || !nav || document.getElementById("article-feedback")) return;
+    var s = document.createElement("section");
+    s.id = "article-feedback"; s.className = "article-feedback"; s.setAttribute("aria-labelledby", "h-afb");
+    s.innerHTML = '<h2 id="h-afb">מבט רחב – דעתך חשובה לנו</h2><div class="fb-form">' +
+      (B.feedbackQuestion ? '<p class="fb-label">' + esc(B.feedbackQuestion) + "</p>" : "") +
+      '<p class="fb-actions"><a class="btn" href="' + esc(B.feedbackForm) + '" target="_blank" rel="noopener" data-track="feedback_click" data-p-article="' + esc(slug) + '">לטופס המשוב <span aria-hidden="true">↗</span><span class="sr-only"> (נפתח בחלון חדש)</span></a></p>' +
+      '<p class="fb-privacy">הטופס נפתח ב־Google Forms. <a href="privacy.html">פרטיות</a></p></div>';
+    nav.parentNode.insertBefore(s, nav.nextSibling);
   }
 
   /* ניווט: הפרק הקודם / הבא מבין הכתבות הזמינות */
