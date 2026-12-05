@@ -99,7 +99,6 @@
       if (M.toc === "yes") buildToc(box.querySelector(".article-body"));
       articleNav();
       articleFeedback();
-      window.track && window.track("article_view", { article: slug });
       window.trackChapter && window.trackChapter(slug, M.title || "");
       window.mabatShowViews && window.mabatShowViews(box);
       window.trackReadDepth && window.trackReadDepth(slug);

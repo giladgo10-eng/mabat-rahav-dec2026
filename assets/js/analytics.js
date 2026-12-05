@@ -1,13 +1,13 @@
 /* ===================================================================
-   מדידה – Google Analytics 4 עם Consent Mode v2
+   מדידה – Google Analytics 4, הסכמה מפורשת בלבד (UPD-002, 5.12.2026)
    - כל עוד MEASUREMENT_ID ריק, המדידה כבויה לגמרי (לא נטען קוד של Google).
-   - בלי הסכמה: נשלחים רק אותות מצטברים ללא עוגיות (analytics_storage = denied).
+   - בלי הסכמה לא נטען קוד של Google ולא נשלח דבר. רק אחרי "מסכים/ה" (או הסכמה שמורה) נטען gtag ונשלחים נתונים.
    - אין User-ID ואין איסוף פרטים מזהים. תשובות המחשבון אינן נשלחות.
    - מונה כניסות לפרקים: אירוע chapter_view (GA4) + ספירה מצטברת במאגר מרכזי (SITE.backend.url).
      תנועת פיתוח ובדיקה מסומנת ומופרדת מתנועת קוראים (ראו mabatEnv למטה).
    =================================================================== */
 (function () {
-  var MEASUREMENT_ID = ""; // ← להדביק כאן את מזהה המדידה, למשל "G-ABC123XYZ"
+  var MEASUREMENT_ID = "G-1ZTXS8RSJB"; // UPD-002: נכס GA4 "מבט רחב" (גלעד, 5.12.2026)
   var CONSENT_KEY = "mabat_consent"; // "granted" | "denied"
 
   function readConsent() {
@@ -26,25 +26,31 @@
   /* מצב בדיקה: הוספת ?debug=1 לכתובת מדפיסה כל אירוע לקונסול (גם כשהמדידה כבויה) ומפעילה DebugView ב־GA4 */
   try { window.MABAT_DEBUG = /[?&]debug=1/.test(location.search); } catch (e) {}
 
-  if (enabled) {
-    var stored = readConsent();
-    gtag("consent", "default", {
-      ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
-      analytics_storage: stored === "granted" ? "granted" : "denied"
-    });
+  /* UPD-002: טעינת GA4 רק אחרי הסכמה. נקרא פעם אחת בלבד (loaded) – אין טעינה או page_view כפולים. */
+  var loaded = false;
+  function startGA() {
+    if (!enabled || loaded) return;
+    loaded = true;
+    gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
+    gtag("js", new Date());
+    /* קבוצת תוכן = הכתבה (slug) או "home", וגיליון = התיקייה הראשונה בכתובת (למשל mabat-rahav-dec2026).
+       כך דוח "Pages and screens" ב־GA4 מציג צפיות לכל כתבה ולכל גיליון, וגם בגיליונות הבאים. */
+    var path = location.pathname, art = /[?&]a=([a-z0-9-]+)/i.exec(location.search);
+    var group = /article\.html$/.test(path) ? (art ? art[1] : "article") : /(\/|index\.html)$/.test(path) ? "home" : path.split("/").pop().replace(/\.html$/, "");
+    var seg = path.split("/")[1] || "";
+    gtag("config", MEASUREMENT_ID, { content_group: group, issue_id: (seg && seg.indexOf(".") < 0) ? seg : "root",
+      allow_google_signals: false, allow_ad_personalization_signals: false });
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID;
     document.head.appendChild(s);
-    gtag("js", new Date());
-    gtag("config", MEASUREMENT_ID, { anonymize_ip: true });
   }
 
-  /* מעקב אירוע. שימוש: track("article_click", {article: "budget"}) */
+  /* מעקב אירוע. שימוש: track("article_click", {article: "budget"}). בלי הסכמה – לא נשלח ולא נשמר בתור. */
   window.track = function (name, params) {
     params = params || {};
-    if (window.MABAT_DEBUG) console.log("[track" + (enabled ? "" : ":off") + "]", name, JSON.stringify(params));
-    if (!enabled) return;
+    if (window.MABAT_DEBUG) console.log("[track" + (loaded ? "" : ":off") + "]", name, JSON.stringify(params));
+    if (!loaded) return;
     if (window.MABAT_DEBUG) params.debug_mode = true;
     gtag("event", name, params);
   };
@@ -65,7 +71,7 @@
       var v = e.target && e.target.getAttribute("data-c");
       if (!v) return;
       saveConsent(v);
-      gtag("consent", "update", { analytics_storage: v });
+      if (v === "granted") startGA(); // שולח page_view אחד לעמוד הנוכחי
       b.remove();
     });
     document.body.appendChild(b);
@@ -102,6 +108,8 @@
     return (DEV_HOST || DEV_FLAG || draft) ? "dev" : "reader";
   };
   if (enabled && (DEV_HOST || DEV_FLAG)) gtag("set", { traffic_type: "internal" });
+  /* UPD-002: הסכמה שמורה – טעינה מיד, אחרי סימון תנועת הפיתוח (כדי שגם ה־page_view הראשון יסומן) */
+  if (enabled && readConsent() === "granted") startGA();
 
   /* ---------- מאגר מרכזי (מונה ומשוב) ---------- */
   function backendUrl() { return (window.SITE && window.SITE.backend && window.SITE.backend.url) || ""; }
